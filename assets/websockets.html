@@ -1,0 +1,21 @@
+<input id="input" type="text" />
+<button onclick="send()">Send</button>
+<pre id="output"></pre>
+<script>
+    const input = document.getElementById("input");
+    const output = document.getElementById("output");
+    const socket = new WebSocket("ws://localhost/echo");
+
+    socket.onopen = () => {
+        output.innerHTML += "Status: Connected\n";
+    };
+
+    socket.onmessage = (event) => {
+        output.innerHTML += `Server: ${event.data}\n`;
+    };
+
+    const send = () => {
+        socket.send(input.value);
+        input.value = "";
+    };
+</script>

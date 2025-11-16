@@ -1,6 +1,7 @@
 package internal
 
 import (
+	"strings"
 	"time"
 )
 
@@ -14,4 +15,8 @@ type Movie struct {
 	genres   []string `dynamo:",set"`
 	budget   int
 	earnings int
+}
+
+func (film Movie) String() string {
+	return film.name + ", " + film.Year.String() + "(" + film.studio + "; Dir: " + film.director + "; genres: " + strings.Join(film.genres, ", ") + ")"
 }
